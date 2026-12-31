@@ -1,0 +1,23 @@
+{
+  "name": "music-kanban-win-me",
+  "productName": "音乐看板·个人",
+  "version": "1.0.0",
+  "description": "音乐看板 个人版 · Windows 桌面客户端（与共享版分开）",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "top.yinyuekanban.webviewme",
+    "productName": "音乐看板·个人",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js"],
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true }
+  }
+}
